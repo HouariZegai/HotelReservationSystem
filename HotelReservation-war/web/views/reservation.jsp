@@ -1,6 +1,7 @@
 <%@page import="java.util.Date"%>
 <%@page import="java.text.SimpleDateFormat"%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -33,19 +34,19 @@
 
     <div class="container">
         <div class="alert alert-info">
-            <strong>Room N°: </strong>${roomId}
+            <strong>Room N°: </strong><c:out value="${roomId}"/>
         </div>
         <div class="alert alert-info">
-            <Strong>From: </Strong><span id='checkInDate'>${checkInDate}</span><br>
-            <Strong>To: </Strong><span id='checkOutDate'>${checkOutDate}</span><br>
+            <Strong>From: </Strong><span id='checkInDate'><c:out value="${checkInDate}"/></span><br>
+            <Strong>To: </Strong><span id='checkOutDate'><c:out value="${checkOutDate}"/></span><br>
             <Strong>Number of days: </Strong><span id='dayNumbers'>10</span><br>
-            <strong>Price for one night: </strong><span id='price'>${price} DZD</span><br>
-            <strong>Total price: </strong> <span id='totalPrice'>${totalPrice}25000.0 DZD</span>
+            <strong>Price for one night: </strong><span id='price'><c:out value="${price}"/> DZD</span><br>
+            <strong>Total price: </strong> <span id='totalPrice'><c:out value="${totalPrice}"/>25000.0 DZD</span>
         </div>
         <form action="FinalReservation" method="POST">
-            <input type="hidden" name="roomId" value="${roomId}">
-            <input type="hidden" name="checkInDate" value="${checkInDate}">
-            <input type="hidden" name="checkOutDate" value="${checkOutDate}">
+            <input type="hidden" name="roomId" value="<c:out value='${roomId}'/>">
+            <input type="hidden" name="checkInDate" value="<c:out value='${checkInDate}'/>">
+            <input type="hidden" name="checkOutDate" value="<c:out value='${checkOutDate}'/>">
             <div class="form-group">
                 <label for="fullName">Full name</label>
                 <input type="text" class="form-control" name="fullName" id="fullName" placeholder="Type full name">
@@ -72,8 +73,8 @@
             
     <script>
         // calculate total days
-        var checkInDate = "${checkInDate}",
-            checkOutDate = "${checkOutDate}",
+        var checkInDate = "<c:out value='${checkInDate}'/>",
+            checkOutDate = "<c:out value='${checkOutDate}'/>",
             result = document.getElementById("dayNumbers");
 
         var checkInDateArray = checkInDate.split("-"),
@@ -85,7 +86,7 @@
         result.innerText = diffDays;
         
         // calculate total price
-        var price = ${price},
+        var price = "<c:out value='${price}'/>",
             totalPrice = document.getElementById("totalPrice");
         price = parseFloat(price);
         
