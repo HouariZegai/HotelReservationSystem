@@ -20,7 +20,7 @@
 
         <div class="header">
             <h1>Available Rooms</h1>
-            <p>from <span>${checkInDate}</span> to <span>${checkOutDate}</span></p>
+            <p>from <span><c:out value="${checkInDate}"/></span> to <span><c:out value="${checkOutDate}"/></span></p>
         </div>
 
         <div class="container" style="margin-bottom: 50px">
